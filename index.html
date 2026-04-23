@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eudistas App — Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-900: #060F1C;
+    --navy-800: #0D1B2E;
+    --navy-700: #132540;
+    --navy-600: #1A3055;
+    --navy-500: #1A3A6B;
+    --navy-400: #254D8C;
+    --navy-300: #3A6AAD;
+    --navy-200: #7AA0CC;
+    --navy-100: #B8D0E8;
+    --navy-50:  #E8EEF7;
+
+    --gold-900: #2A1D00;
+    --gold-800: #4A3300;
+    --gold-700: #7A5500;
+    --gold-600: #A87200;
+    --gold-500: #C9A84C;
+    --gold-400: #D4B86A;
+    --gold-300: #E0CC97;
+    --gold-200: #EDE0BF;
+    --gold-100: #F5EDD8;
+    --gold-50:  #FBFAF4;
+
+    --white: #FFFFFF;
+    --off-white: #F4F6FA;
+
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0A0F1A;
+    font-family: var(--font-body);
+    min-height: 100vh;
+    padding: 40px 20px 60px;
+  }
+
+  /* ── Page Header ── */
+  .page-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .page-header .logo-cross {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+  }
+  .page-header h1 {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--gold-300);
+    letter-spacing: 0.04em;
+  }
+  .page-header p {
+    font-size: 13px;
+    color: var(--navy-200);
+    margin-top: 4px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── Toggle Bar ── */
+  .toggle-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 40px;
+  }
+  .toggle-btn {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 8px 24px;
+    border: 1px solid var(--navy-400);
+    background: transparent;
+    color: var(--navy-200);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .toggle-btn:first-child { border-radius: 20px 0 0 20px; }
+  .toggle-btn:last-child  { border-radius: 0 20px 20px 0; }
+  .toggle-btn.active {
+    background: var(--gold-500);
+    border-color: var(--gold-500);
+    color: var(--navy-900);
+  }
+
+  /* ── Screens Grid ── */
+  .screens-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── Phone Frame ── */
+  .phone-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .screen-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy-300);
+  }
+  .phone {
+    width: 220px;
+    border-radius: 32px;
+    overflow: hidden;
+    border: 1.5px solid var(--navy-600);
+    position: relative;
+    flex-shrink: 0;
+    transition: border-color 0.3s;
+  }
+  .phone:hover { border-color: var(--gold-500); }
+
+  /* notch */
+  .phone::before {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 6px;
+    border-radius: 3px;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+  }
+  .phone.dark::before  { background: var(--navy-700); }
+  .phone.light::before { background: var(--navy-50); }
+
+  /* ── DARK THEME ── */
+  .phone.dark { background: var(--navy-800); }
+
+  .dark .status-bar {
+    padding: 16px 16px 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .dark .status-bar span { font-size: 9px; color: var(--navy-200); }
+
+  .dark .section-title {
+    font-size: 11px;
+    color: var(--navy-200);
+    padding: 0 14px;
+    margin-bottom: 3px;
+  }
+  .dark .page-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--white);
+    padding: 0 14px;
+    line-height: 1.15;
+  }
+  .dark .gold-label {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-500);
+  }
+  .dark .card {
+    background: var(--navy-700);
+    border-radius: 14px;
+    margin: 0 12px 10px;
+    padding: 12px;
+  }
+  .dark .card-title { font-size: 13px; font-weight: 500; color: var(--white); margin: 3px 0 8px; }
+  .dark .card-sub   { font-size: 10px; color: var(--navy-200); }
+  .dark .progress-bg { background: var(--navy-600); height: 3px; border-radius: 2px; margin: 6px 0 10px; }
+  .dark .progress-fill { background: var(--gold-500); height: 3px; border-radius: 2px; }
+
+  .dark .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--gold-500);
+    color: var(--navy-900);
+    border: none;
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .dark .play-icon {
+    width: 22px; height: 22px;
+    background: var(--navy-900);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dark .row-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 14px;
+    margin-bottom: 8px;
+  }
+  .dark .row-header .title { font-size: 12px; font-weight: 500; color: var(--white); }
+  .dark .row-header .link  { font-size: 10px; color: var(--gold-500); }
+
+  .dark .mini-row { display: flex; gap: 8px; padding: 0 12px; margin-bottom: 10px; overflow: hidden; }
+  .dark .mini-card {
+    background: var(--navy-700);
+    border-radius: 12px;
+    padding: 8px;
+    flex: 1;
+    min-width: 0;
+  }
+  .dark .mini-thumb {
+    height: 44px;
+    background: var(--navy-600);
+    border-radius: 8px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dark .mini-type  { font-size: 7px; color: var(--navy-200); text-transform: uppercase; letter-spacing: 0.06em; }
+  .dark .mini-title { font-size: 9px; color: var(--white); margin-top: 1px; line-height: 1.3; }
+  .dark .mini-dur   { font-size: 8px; color: var(--navy-300); margin-top: 2px; }
+
+  .dark .routine-card {
+    background: var(--navy-700);
+    border-radius: 14px;
+    margin: 0 12px 12px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .dark .routine-card .left { display: flex; align-items: center; gap: 8px; }
+  .dark .routine-card .flame { font-size: 16px; }
+  .dark .routine-card .rt-title { font-size: 11px; color: var(--white); }
+  .dark .routine-card .rt-sub { font-size: 8px; color: var(--navy-300); }
+  .dark .routine-card .rt-link { font-size: 9px; color: var(--gold-500); }
+
+  /* nav */
+  .dark .nav-bar {
+    background: var(--navy-900);
+    border-top: 1px solid var(--navy-700);
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0 12px;
+  }
+  .dark .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 8px;
+    color: var(--navy-300);
+  }
+  .dark .nav-item.active { color: var(--gold-500); }
+  .dark .nav-item.active .nav-icon-wrap {
+    background: var(--navy-600);
+    border-radius: 8px;
+    padding: 4px 8px;
+  }
+  .dark .nav-icon-wrap { padding: 4px 8px; }
+
+  /* explore */
+  .dark .search-bar {
+    margin: 8px 12px;
+    background: var(--navy-700);
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dark .search-bar span { font-size: 10px; color: var(--navy-300); }
+
+  .dark .chips { display: flex; gap: 6px; padding: 0 12px; margin-bottom: 10px; flex-wrap: wrap; }
+  .dark .chip {
+    font-size: 9px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--navy-500);
+    color: var(--navy-200);
+  }
+  .dark .chip.active { background: var(--gold-500); color: var(--navy-900); border-color: var(--gold-500); }
+
+  .dark .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 12px; margin-bottom: 10px; }
+  .dark .cat-card {
+    border-radius: 12px;
+    padding: 12px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .dark .cat-card.teal   { background: #0F3D2E; }
+  .dark .cat-card.indigo { background: #1A1F4A; }
+  .dark .cat-card.amber  { background: #3A2800; }
+  .dark .cat-card.plum   { background: #2E1040; }
+  .dark .cat-card .cat-name { font-size: 10px; font-weight: 500; color: var(--white); }
+
+  .dark .list-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--navy-700);
+  }
+  .dark .list-thumb {
+    width: 36px; height: 36px;
+    background: var(--navy-700);
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dark .list-info { flex: 1; }
+  .dark .list-title { font-size: 10px; color: var(--white); font-weight: 500; }
+  .dark .list-dur   { font-size: 8px; color: var(--navy-300); margin-top: 1px; }
+  .dark .list-play  {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 1px solid var(--navy-400);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* player screen */
+  .dark .player-hero {
+    height: 100px;
+    background: var(--navy-700);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dark .player-cross { color: var(--gold-400); }
+  .dark .player-meta { text-align: center; padding: 10px 14px 6px; }
+  .dark .player-type { font-size: 8px; color: var(--gold-500); text-transform: uppercase; letter-spacing: 0.1em; }
+  .dark .player-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.2;
+    margin: 4px 0;
+  }
+  .dark .player-prog { padding: 0 16px; margin-bottom: 8px; }
+  .dark .player-times { display: flex; justify-content: space-between; font-size: 8px; color: var(--navy-300); margin-top: 3px; }
+  .dark .player-controls { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 6px 0 10px; }
+  .dark .ctrl-skip {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--navy-500);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8px; color: var(--navy-200);
+  }
+  .dark .ctrl-play {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--gold-500);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dark .player-actions { display: flex; justify-content: space-around; padding: 4px 16px 10px; }
+  .dark .player-action { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 8px; color: var(--navy-300); }
+
+  /* library */
+  .dark .lib-tabs { display: flex; gap: 0; padding: 8px 12px; margin-bottom: 6px; }
+  .dark .lib-tab {
+    flex: 1;
+    text-align: center;
+    padding: 6px;
+    font-size: 10px;
+    font-weight: 500;
+    border-radius: 8px;
+    color: var(--navy-300);
+  }
+  .dark .lib-tab.active { background: var(--gold-500); color: var(--navy-900); }
+
+  .dark .lib-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--navy-700);
+  }
+  .dark .lib-thumb {
+    width: 38px; height: 38px;
+    background: var(--navy-700);
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dark .lib-play {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--navy-600);
+    display: flex; align-items: center; justify-content: center;
+    margin-left: auto;
+  }
+
+  /* profile */
+  .dark .profile-header { text-align: center; padding: 16px 14px 10px; }
+  .dark .avatar {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: var(--navy-600);
+    border: 2px solid var(--gold-500);
+    margin: 0 auto 8px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .dark .profile-name { font-size: 15px; font-weight: 500; color: var(--white); }
+  .dark .profile-sub  { font-size: 9px; color: var(--navy-300); margin-top: 2px; }
+
+  .dark .streak-bar {
+    background: var(--navy-700);
+    border-radius: 14px;
+    margin: 0 12px 8px;
+    padding: 10px 12px;
+  }
+  .dark .streak-top { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .dark .streak-num { font-size: 22px; font-weight: 500; color: var(--white); }
+  .dark .streak-label { font-size: 9px; color: var(--navy-300); }
+  .dark .streak-days { display: flex; justify-content: space-around; }
+  .dark .day-dot { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 7px; color: var(--navy-300); }
+  .dark .day-circle {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dark .day-circle.done { background: var(--gold-500); }
+  .dark .day-circle.todo { background: var(--navy-600); }
+
+  .dark .stats-row { display: flex; gap: 8px; margin: 0 12px 8px; }
+  .dark .stat-card {
+    flex: 1;
+    background: var(--navy-700);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+  .dark .stat-val { font-size: 15px; font-weight: 500; color: var(--white); }
+  .dark .stat-lbl { font-size: 8px; color: var(--navy-300); margin-top: 2px; }
+
+  .dark .pref-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--navy-700);
+  }
+  .dark .pref-icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--navy-700);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .dark .pref-info { flex: 1; }
+  .dark .pref-title { font-size: 10px; color: var(--white); }
+  .dark .pref-sub   { font-size: 8px; color: var(--navy-300); }
+
+  /* detail screen */
+  .dark .detail-hero {
+    height: 80px;
+    background: var(--navy-700);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 8px 12px;
+  }
+  .dark .detail-back {
+    position: absolute;
+    top: 10px; left: 12px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.3);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dark .detail-fav {
+    position: absolute;
+    top: 10px; right: 12px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.3);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dark .detail-body { padding: 10px 12px; }
+  .dark .detail-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.2;
+    margin: 4px 0 4px;
+  }
+  .dark .detail-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .dark .detail-dur { font-size: 9px; color: var(--navy-300); }
+  .dark .detail-stars { font-size: 10px; color: var(--gold-500); }
+  .dark .detail-rating { font-size: 9px; color: var(--navy-300); }
+  .dark .detail-desc { font-size: 9px; color: var(--navy-200); line-height: 1.5; margin-bottom: 10px; }
+  .dark .btn-play-full {
+    width: 100%;
+    background: var(--gold-500);
+    color: var(--navy-900);
+    border: none;
+    border-radius: 12px;
+    padding: 10px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    margin-bottom: 10px;
+  }
+  .dark .detail-actions { display: flex; justify-content: space-around; margin-bottom: 10px; }
+  .dark .detail-action { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 8px; color: var(--navy-300); }
+
+  .dark .sugg-row { display: flex; gap: 6px; overflow: hidden; }
+  .dark .sugg-card {
+    flex: 1;
+    background: var(--navy-700);
+    border-radius: 10px;
+    height: 50px;
+    display: flex;
+    align-items: flex-end;
+    padding: 5px 6px;
+  }
+  .dark .sugg-card .scard-lbl { font-size: 7px; color: var(--gold-300); }
+  .dark .sugg-card .scard-dur { font-size: 6px; color: var(--navy-300); }
+
+
+  /* ════════════════════════════════════════
+     LIGHT THEME
+  ════════════════════════════════════════ */
+  .phone.light { background: var(--off-white); }
+
+  .light .status-bar {
+    padding: 16px 16px 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .light .status-bar span { font-size: 9px; color: var(--navy-400); }
+
+  .light .section-title { font-size: 11px; color: var(--navy-400); padding: 0 14px; margin-bottom: 3px; }
+  .light .page-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--navy-800);
+    padding: 0 14px;
+    line-height: 1.15;
+  }
+  .light .gold-label {
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy-500);
+  }
+  .light .card {
+    background: var(--white);
+    border: 1px solid var(--navy-50);
+    border-radius: 14px;
+    margin: 0 12px 10px;
+    padding: 12px;
+  }
+  .light .hero-card {
+    background: var(--navy-500);
+    border-radius: 14px;
+    margin: 0 12px 10px;
+    padding: 12px;
+  }
+  .light .card-title { font-size: 13px; font-weight: 500; color: var(--navy-800); margin: 3px 0 8px; }
+  .light .card-title-inv { font-size: 13px; font-weight: 500; color: var(--white); margin: 3px 0 8px; }
+  .light .card-sub   { font-size: 10px; color: var(--navy-400); }
+  .light .progress-bg { background: var(--navy-50); height: 3px; border-radius: 2px; margin: 6px 0 10px; }
+  .light .progress-fill { background: var(--gold-500); height: 3px; border-radius: 2px; }
+  .light .progress-bg-inv { background: rgba(255,255,255,0.2); height: 3px; border-radius: 2px; margin: 6px 0 10px; }
+
+  .light .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--gold-500);
+    color: var(--navy-900);
+    border: none;
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .light .row-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 14px;
+    margin-bottom: 8px;
+  }
+  .light .row-header .title { font-size: 12px; font-weight: 500; color: var(--navy-800); }
+  .light .row-header .link  { font-size: 10px; color: var(--navy-500); }
+
+  .light .mini-row { display: flex; gap: 8px; padding: 0 12px; margin-bottom: 10px; overflow: hidden; }
+  .light .mini-card {
+    background: var(--white);
+    border: 1px solid var(--navy-50);
+    border-radius: 12px;
+    padding: 8px;
+    flex: 1;
+    min-width: 0;
+  }
+  .light .mini-thumb {
+    height: 44px;
+    background: var(--navy-50);
+    border-radius: 8px;
+    margin-bottom: 5px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .light .mini-type  { font-size: 7px; color: var(--navy-400); text-transform: uppercase; letter-spacing: 0.06em; }
+  .light .mini-title { font-size: 9px; color: var(--navy-800); margin-top: 1px; line-height: 1.3; }
+  .light .mini-dur   { font-size: 8px; color: var(--navy-300); margin-top: 2px; }
+
+  .light .routine-card {
+    background: var(--white);
+    border: 1px solid var(--navy-50);
+    border-radius: 14px;
+    margin: 0 12px 12px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .light .routine-card .left { display: flex; align-items: center; gap: 8px; }
+  .light .routine-card .flame { font-size: 16px; }
+  .light .routine-card .rt-title { font-size: 11px; color: var(--navy-800); }
+  .light .routine-card .rt-sub { font-size: 8px; color: var(--navy-400); }
+  .light .routine-card .rt-link { font-size: 9px; color: var(--navy-500); }
+
+  .light .nav-bar {
+    background: var(--white);
+    border-top: 1px solid var(--navy-50);
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0 12px;
+  }
+  .light .nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 8px; color: var(--navy-300);
+  }
+  .light .nav-item.active { color: var(--navy-500); }
+  .light .nav-item.active .nav-icon-wrap {
+    background: var(--navy-50);
+    border-radius: 8px;
+    padding: 4px 8px;
+  }
+  .light .nav-icon-wrap { padding: 4px 8px; }
+
+  /* explore light */
+  .light .search-bar {
+    margin: 8px 12px;
+    background: var(--white);
+    border: 1px solid var(--navy-50);
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .light .search-bar span { font-size: 10px; color: var(--navy-300); }
+  .light .chips { display: flex; gap: 6px; padding: 0 12px; margin-bottom: 10px; flex-wrap: wrap; }
+  .light .chip {
+    font-size: 9px; padding: 4px 10px; border-radius: 20px;
+    border: 1px solid var(--navy-100); color: var(--navy-400);
+  }
+  .light .chip.active { background: var(--navy-500); color: var(--white); border-color: var(--navy-500); }
+
+  .light .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 12px; margin-bottom: 10px; }
+  .light .cat-card {
+    border-radius: 12px; padding: 12px 10px 10px;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+  }
+  .light .cat-card.teal   { background: #D6F0E6; }
+  .light .cat-card.indigo { background: #DDE3F5; }
+  .light .cat-card.amber  { background: #FFF0CC; }
+  .light .cat-card.plum   { background: #EED6F0; }
+  .light .cat-card .cat-name { font-size: 10px; font-weight: 500; color: var(--navy-800); }
+
+  .light .list-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px; border-bottom: 1px solid var(--navy-50);
+  }
+  .light .list-thumb {
+    width: 36px; height: 36px; background: var(--navy-50);
+    border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .light .list-info { flex: 1; }
+  .light .list-title { font-size: 10px; color: var(--navy-800); font-weight: 500; }
+  .light .list-dur   { font-size: 8px; color: var(--navy-300); margin-top: 1px; }
+  .light .list-play  {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 1px solid var(--navy-100);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* player light */
+  .light .player-hero {
+    height: 100px; background: var(--navy-500);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .light .player-meta { text-align: center; padding: 10px 14px 6px; }
+  .light .player-type { font-size: 8px; color: var(--navy-500); text-transform: uppercase; letter-spacing: 0.1em; }
+  .light .player-title {
+    font-family: var(--font-display); font-size: 22px;
+    font-weight: 600; color: var(--navy-800); line-height: 1.2; margin: 4px 0;
+  }
+  .light .player-prog { padding: 0 16px; margin-bottom: 8px; }
+  .light .progress-bg-lt { background: var(--navy-50); height: 3px; border-radius: 2px; margin-bottom: 3px; }
+  .light .player-times { display: flex; justify-content: space-between; font-size: 8px; color: var(--navy-300); }
+  .light .player-controls { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 6px 0 10px; }
+  .light .ctrl-skip {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 1px solid var(--navy-100);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8px; color: var(--navy-400);
+  }
+  .light .ctrl-play {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--navy-500);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .light .player-actions { display: flex; justify-content: space-around; padding: 4px 16px 10px; }
+  .light .player-action { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 8px; color: var(--navy-300); }
+
+  /* library light */
+  .light .lib-tabs { display: flex; gap: 0; padding: 8px 12px; margin-bottom: 6px; }
+  .light .lib-tab {
+    flex: 1; text-align: center; padding: 6px;
+    font-size: 10px; font-weight: 500; border-radius: 8px; color: var(--navy-400);
+  }
+  .light .lib-tab.active { background: var(--navy-500); color: var(--white); }
+  .light .lib-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px; border-bottom: 1px solid var(--navy-50);
+  }
+  .light .lib-thumb {
+    width: 38px; height: 38px; background: var(--navy-50);
+    border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .light .lib-play {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--navy-50);
+    display: flex; align-items: center; justify-content: center; margin-left: auto;
+  }
+
+  /* profile light */
+  .light .profile-header { text-align: center; padding: 16px 14px 10px; }
+  .light .avatar {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--navy-50); border: 2px solid var(--navy-500);
+    margin: 0 auto 8px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .light .profile-name { font-size: 15px; font-weight: 500; color: var(--navy-800); }
+  .light .profile-sub  { font-size: 9px; color: var(--navy-400); margin-top: 2px; }
+
+  .light .streak-bar {
+    background: var(--white); border: 1px solid var(--navy-50);
+    border-radius: 14px; margin: 0 12px 8px; padding: 10px 12px;
+  }
+  .light .streak-top { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .light .streak-num { font-size: 22px; font-weight: 500; color: var(--navy-800); }
+  .light .streak-label { font-size: 9px; color: var(--navy-400); }
+  .light .streak-days { display: flex; justify-content: space-around; }
+  .light .day-dot { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 7px; color: var(--navy-400); }
+  .light .day-circle { width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .light .day-circle.done { background: var(--navy-500); }
+  .light .day-circle.todo { background: var(--navy-50); }
+
+  .light .stats-row { display: flex; gap: 8px; margin: 0 12px 8px; }
+  .light .stat-card {
+    flex: 1; background: var(--white); border: 1px solid var(--navy-50);
+    border-radius: 12px; padding: 10px; text-align: center;
+  }
+  .light .stat-val { font-size: 15px; font-weight: 500; color: var(--navy-800); }
+  .light .stat-lbl { font-size: 8px; color: var(--navy-400); margin-top: 2px; }
+
+  .light .pref-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px; border-bottom: 1px solid var(--navy-50);
+  }
+  .light .pref-icon {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--navy-50);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .light .pref-info { flex: 1; }
+  .light .pref-title { font-size: 10px; color: var(--navy-800); }
+  .light .pref-sub   { font-size: 8px; color: var(--navy-400); }
+
+  /* detail light */
+  .light .detail-hero {
+    height: 80px; background: var(--navy-500);
+    position: relative; display: flex; align-items: flex-end; padding: 8px 12px;
+  }
+  .light .detail-back {
+    position: absolute; top: 10px; left: 12px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .light .detail-fav {
+    position: absolute; top: 10px; right: 12px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .light .detail-body { padding: 10px 12px; }
+  .light .detail-title {
+    font-family: var(--font-display); font-size: 20px; font-weight: 600;
+    color: var(--navy-800); line-height: 1.2; margin: 4px 0 4px;
+  }
+  .light .detail-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .light .detail-dur  { font-size: 9px; color: var(--navy-400); }
+  .light .detail-stars { font-size: 10px; color: var(--gold-500); }
+  .light .detail-rating { font-size: 9px; color: var(--navy-400); }
+  .light .detail-desc { font-size: 9px; color: var(--navy-400); line-height: 1.5; margin-bottom: 10px; }
+  .light .btn-play-full {
+    width: 100%; background: var(--navy-500); color: var(--white);
+    border: none; border-radius: 12px; padding: 10px;
+    font-family: var(--font-body); font-size: 11px; font-weight: 500;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    margin-bottom: 10px;
+  }
+  .light .detail-actions { display: flex; justify-content: space-around; margin-bottom: 10px; }
+  .light .detail-action { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 8px; color: var(--navy-400); }
+  .light .sugg-row { display: flex; gap: 6px; overflow: hidden; }
+  .light .sugg-card {
+    flex: 1; background: var(--navy-50); border-radius: 10px;
+    height: 50px; display: flex; align-items: flex-end; padding: 5px 6px;
+  }
+  .light .sugg-card .scard-lbl { font-size: 7px; color: var(--navy-500); }
+  .light .sugg-card .scard-dur { font-size: 6px; color: var(--navy-300); }
+
+  /* ── Section dividers ── */
+  .theme-divider {
+    text-align: center;
+    margin: 48px 0 28px;
+  }
+  .theme-divider .label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-500);
+    border: 1px solid var(--gold-800);
+    padding: 5px 20px;
+    border-radius: 20px;
+  }
+
+  /* shared svg icons */
+  svg.icon { display: block; }
+</style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<div class="page-header">
+  <div class="logo-cross">
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="18" y1="4" x2="18" y2="32" stroke="#C9A84C" stroke-width="2"/>
+      <line x1="4" y1="18" x2="32" y2="18" stroke="#C9A84C" stroke-width="2"/>
+      <circle cx="18" cy="18" r="14" stroke="#C9A84C" stroke-width="1" stroke-opacity="0.4"/>
+    </svg>
+  </div>
+  <h1>Eudistas</h1>
+  <p>Congregación de Jesús y María — App Espiritual</p>
+</div>
+
+<!-- ── DARK THEME ── -->
+<div class="theme-divider"><span class="label">Versión oscura</span></div>
+<div class="screens-grid" id="dark-screens">
+
+  <!-- SCREEN 1: Inicio -->
+  <div class="phone-wrap">
+    <span class="screen-label">Inicio</span>
+    <div class="phone dark">
+      <div class="status-bar"><span>9:41</span><span>●●● ▲ ⬛</span></div>
+      <div style="padding:6px 0 8px;">
+        <p class="section-title">Buenas noches,</p>
+        <p class="page-title">Geral</p>
+      </div>
+      <div class="card">
+        <p class="gold-label">Continuar oración</p>
+        <p class="card-title">Oración de la noche</p>
+        <div class="progress-bg"><div class="progress-fill" style="width:32%"></div></div>
+        <button class="btn-primary">
+          <span class="play-icon">
+            <svg width="8" height="8" viewBox="0 0 8 8" fill="white"><polygon points="1,0 8,4 1,8"/></svg>
+          </span>
+          Continuar
+        </button>
+      </div>
+      <div class="row-header"><span class="title">Recomendado para ti</span><span class="link">Ver todo</span></div>
+      <div class="mini-row">
+        <div class="mini-card">
+          <div class="mini-thumb">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#C9A84C" stroke-width="1.2"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>
+          </div>
+          <p class="mini-type">Meditación</p>
+          <p class="mini-title">Libera tu ansiedad</p>
+          <p class="mini-dur">10 min</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-thumb">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#C9A84C" stroke-width="1.2"><path d="M8 2v8M5 5l3-3 3 3"/><path d="M3 14h10"/></svg>
+          </div>
+          <p class="mini-type">Oración</p>
+          <p class="mini-title">Oración de la mañana</p>
+          <p class="mini-dur">8 min</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-thumb">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#C9A84C" stroke-width="1.2"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="M5 7h6M5 9h4"/></svg>
+          </div>
+          <p class="mini-type">Biblia</p>
+          <p class="mini-title">Salmo 23</p>
+          <p class="mini-dur">6 min</p>
+        </div>
+      </div>
+      <div class="row-header" style="margin-bottom:6px;"><span class="title">Rutina diaria</span></div>
+      <div class="routine-card">
+        <div class="left">
+          <span class="flame">🔥</span>
+          <div><p class="rt-title">Plan de 5 minutos</p><p class="rt-sub">Reflexión diaria</p></div>
+        </div>
+        <span class="rt-link">5/5 días ›</span>
+      </div>
+      <nav class="nav-bar">
+        <div class="nav-item active">
+          <div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="#C9A84C"><path d="M8 1L1 7v8h5v-5h4v5h5V7z"/></svg></div>
+          <span>Inicio</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#3A6AAD" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="m11 11 3 3"/></svg></div>
+          <span>Explorar</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#3A6AAD" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M5 6h6M5 9h4"/></svg></div>
+          <span>Biblioteca</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#3A6AAD" stroke-width="1.5"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/></svg></div>
+          <span>Perfil</span>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: Explorar -->
+  <div class="phone-wrap">
+    <span class="screen-label">Explorar</span>
+    <div class="phone dark">
+      <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 14px 0;">
+        <p class="page-title" style="font-size:22px;padding:0;">Explorar</p>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#3A6AAD" stroke-width="1.5"><path d="M2 4h12M4 8h8M6 12h4"/></svg>
+      </div>
+      <div class="search-bar">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#7AA0CC" stroke-width="1.2"><circle cx="5" cy="5" r="4"/><path d="m9 9 2 2"/></svg>
+        <span>Buscar oraciones, meditaciones...</span>
+      </div>
+      <div class="chips">
+        <span class="chip active">Todos</span>
+        <span class="chip">Oraciones</span>
+        <span class="chip">Meditación</span>
+        <span class="chip">Biblia</span>
+      </div>
+      <div class="row-header"><span class="title">Categorías</span><span class="link">Ver todo</span></div>
+      <div class="cat-grid">
+        <div class="cat-card teal">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#2DD4BF" stroke-width="1.4"><path d="M10 4v8M7 7l3-3 3 3M5 16h10"/></svg>
+          <span class="cat-name">Oraciones</span>
+        </div>
+        <div class="cat-card indigo">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#818CF8" stroke-width="1.4"><circle cx="10" cy="10" r="7"/><path d="M10 7v3l2 2"/></svg>
+          <span class="cat-name">Meditación</span>
+        </div>
+        <div class="cat-card amber">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#FBBF24" stroke-width="1.4"><rect x="3" y="4" width="14" height="12" rx="1"/><path d="M6 8h8M6 11h5"/></svg>
+          <span class="cat-name">Biblia</span>
+        </div>
+        <div class="cat-card plum">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#E879F9" stroke-width="1.4"><path d="M10 4c3 0 6 2 6 5s-3 5-6 5-6-2-6-5 3-5 6-5z"/><path d="M7 15l3 2 3-2"/></svg>
+          <span class="cat-name">Música</span>
+        </div>
+      </div>
+      <div class="row-header"><span class="title">Más populares</span></div>
+      <div class="list-item">
+        <div class="list-thumb"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#C9A84C" stroke-width="1.2"><path d="M7 2v6M4 5l3-3 3 3M2 12h10"/></svg></div>
+        <div class="list-info"><p class="list-title">Oración de la noche</p><p class="list-dur">10 min</p></div>
+        <div class="list-play"><svg width="8" height="8" viewBox="0 0 8 8" fill="#7AA0CC"><polygon points="1,0 8,4 1,8"/></svg></div>
+      </div>
+      <div class="list-item">
+        <div class="list-thumb"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#C9A84C" stroke-width="1.2"><circle cx="7" cy="7" r="5"/><path d="M7 5v2l1 1"/></svg></div>
+        <div class="list-info"><p class="list-title">Rosario guiado</p><p class="list-dur">20 min</p></div>
+        <div class="list-play"><svg width="8" height="8" viewBox="0 0 8 8" fill="#7AA0CC"><polygon points="1,0 8,4 1,8"/></svg></div>
+      </div>
+      <div class="list-item">
+        <div class="list-thumb"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#C9A84C" stroke-width="1.2"><path d="M2 7c0-3 2-5 5-5s5 2 5 5-2 5-5 5-5-2-5-5z"/></svg></div>
+        <div class="list-info"><p class="list-title">Meditación para la paz</p><p class="list-dur">15 min</p></div>
+        <div class="list-play"><svg width="8" height="8" viewBox="0 0 8 8" fill="#7AA0CC"><polygon points="1,0 8,4 1,8"/></svg></div>
+      </div>
+      <div class="list-item">
+        <div class="list-thumb"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#C9A84C" stroke-width="1.2"><rect x="2" y="2" width="10" height="10" rx="1"/><path d="M4 6h6M4 8h4"/></svg></div>
+        <div class="list-info"><p class="list-title">Lectura del Evangelio</p><p class="list-dur">8 min</p></div>
+        <div class="list-play"><svg width="8" height="8" viewBox="0 0 8 8" fill="#7AA0CC"><polygon points="1,0 8,4 1,8"/></svg></div>
+      </div>
+      <nav class="nav-bar">
+        <div class="nav-item">
+          <div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="#3A6AAD"><path d="M8 1L1 7v8h5v-5h4v5h5V7z"/></svg></div>
+          <span>Inicio</span>
+        </div>
+        <div class="nav-item active">
+          <div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#C9A84C" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="m11 11 3 3"/></svg></div>
+          <span>Explorar</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#3A6AAD" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M5 6h6M5 9h4"/></svg></div>
+          <span>Biblioteca</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#3A6AAD" stroke-width="1.5"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/></svg></div>
+          <span>Perfil</span>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: Player -->
+  <div class="phone-wrap">
+    <span class="screen-label">Reproduciendo</span>
+    <div class="phone dark">
+      <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+      <div class="player-hero">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <line x1="24" y1="8" x2="24" y2="40" stroke="#C9A84C" stroke-width="2"/>
+          <line x1="8" y1="24" x2="40" y2="24" stroke="#C9A84C" stroke-width="2"/>
+          <circle cx="24" cy="24" r="16" stroke="#C9A84C" stroke-width="1" stroke-opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="player-meta">
+        <p class="player-type">Oración</p>
+        <p class="player-title">Oración de<br>la noche</p>
+      </div>
+      <div class="player-prog">
+        <div class="progress-bg"><div class="progress-fill" style="width:25%"></div></div>
+        <div class="player-times"><span>2:15</span><span>10:00</span></div>
+      </div>
+      <div class="player-controls">
+        <div class="ctrl-skip">15</div>
+        <div class="ctrl-play">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="#0D1B2E"><rect x="2" y="2" width="5" height="12"/><rect x="9" y="2" width="5" height="12"/></svg>
+        </div>
+        <div class="ctrl-skip">15</div>
+      </div>
+      <div class="player-actions">
+        <div class="player-action">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.2"><path d="M8 14s-6-4-6-8a6 6 0 0 1 12 0c0 4-6 8-6 8z"/></svg>
+          <span>Favorito</span>
+        </div>
+        <div class="player-action">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.2"><path d="M8 2v9M5 8l3 3 3-3M2 14h12"/></svg>
+          <span>Descargar</span>
+        </div>
+        <div class="player-action">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.2"><circle cx="8" cy="8" r="6"/><path d="M8 6v2l1 1"/></svg>
+          <span>Temporizador</span>
+        </div>
+      </div>
+      <div style="margin:0 12px;font-size:9px;color:#7AA0CC;margin-bottom:4px;">También te puede gustar</div>
+      <div style="display:flex;gap:6px;padding:0 12px 12px;">
+        <div class="mini-card" style="flex:1;">
+          <p class="mini-type">Oración</p>
+          <p class="mini-title">Agradecimiento</p>
+          <p class="mini-dur">7 min</p>
+        </div>
+        <div class="mini-card" style="flex:1;">
+          <p class="mini-type">Meditación</p>
+          <p class="mini-title">Paz interior</p>
+          <p class="mini-dur">10 min</p>
+        </div>
+        <div class="mini-card" style="flex:1;">
+          <p class="mini-type">Biblia</p>
+          <p class="mini-title">Confía en Dios</p>
+          <p class="mini-dur">9 min</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: Biblioteca -->
+  <div class="phone-wrap">
+    <span class="screen-label">Biblioteca</span>
+    <div class="phone dark">
+      <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+      <p class="page-title" style="padding:6px 14px 8px;">Biblioteca</p>
+      <div class="lib-tabs">
+        <span class="lib-tab active">Guardado</span>
+        <span class="lib-tab">Historial</span>
+      </div>
+      <div class="lib-item">
+        <div class="lib-thumb"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#C9A84C" stroke-width="1.2"><path d="M7 2v6M4 5l3-3 3 3M2 12h10"/></svg></div>
+        <div style="flex:1;"><p class="list-title">Oración de la mañana</p><p class="list-dur">8 min</p></div>
+        <div class="lib-play"><svg width="8" height="8" viewBox="0 0 8 8" fill="#7AA0CC"><polygon points="1,0 8,4 1,8"/></svg></div>
+      </div>
+      <div class="lib-item">
+        <div class="lib-thumb"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#C9A84C" stroke-width="1.2"><rect x="2" y="2" width="10" height="10" rx="1"/><path d="M4 6h6M4 8h4"/></svg></div>
+        <div style="flex:1;"><p class="list-title">Salmo 23</p><p class="list-dur">6 min</p></div>
+        <div class="lib-play"><svg width="8" height="8" viewBox="0 0 8 8" fill="#7AA0CC"><polygon points="1,0 8,4 1,8"/></svg></div>
+      </div>
+      <div class="lib-item">
+        <div class="lib-thumb"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#C9A84C" stroke-width="1.2"><circle cx="7" cy="7" r="5"/><path d="M7 5v2l1 1"/></svg></div>
+        <div style="flex:1;"><p class="list-title">Rosario guiado</p><p class="list-dur">20 min</p></div>
+        <div class="lib-play"><svg width="8" height="8" viewBox="0 0 8 8" fill="#7AA0CC"><polygon points="1,0 8,4 1,8"/></svg></div>
+      </div>
+      <div class="lib-item">
+        <div class="lib-thumb"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#C9A84C" stroke-width="1.2"><path d="M2 7c0-3 2-5 5-5s5 2 5 5-2 5-5 5-5-2-5-5z"/></svg></div>
+        <div style="flex:1;"><p class="list-title">Meditación para la paz</p><p class="list-dur">15 min</p></div>
+        <div class="lib-play"><svg width="8" height="8" viewBox="0 0 8 8" fill="#7AA0CC"><polygon points="1,0 8,4 1,8"/></svg></div>
+      </div>
+      <div class="lib-item">
+        <div class="lib-thumb"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#C9A84C" stroke-width="1.2"><path d="M7 2v8M4 5l3-3 3 3M2 12h10"/></svg></div>
+        <div style="flex:1;"><p class="list-title">La gratitud</p><p class="list-dur">10 min</p></div>
+        <div class="lib-play"><svg width="8" height="8" viewBox="0 0 8 8" fill="#7AA0CC"><polygon points="1,0 8,4 1,8"/></svg></div>
+      </div>
+      <nav class="nav-bar">
+        <div class="nav-item"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="#3A6AAD"><path d="M8 1L1 7v8h5v-5h4v5h5V7z"/></svg></div><span>Inicio</span></div>
+        <div class="nav-item"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#3A6AAD" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="m11 11 3 3"/></svg></div><span>Explorar</span></div>
+        <div class="nav-item active"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#C9A84C" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M5 6h6M5 9h4"/></svg></div><span>Biblioteca</span></div>
+        <div class="nav-item"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#3A6AAD" stroke-width="1.5"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/></svg></div><span>Perfil</span></div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: Perfil -->
+  <div class="phone-wrap">
+    <span class="screen-label">Perfil</span>
+    <div class="phone dark">
+      <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+      <div style="display:flex;justify-content:flex-end;padding:4px 14px 0;">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.2 3.2l1.4 1.4M11.4 11.4l1.4 1.4M3.2 12.8l1.4-1.4M11.4 4.6l1.4-1.4"/></svg>
+      </div>
+      <div class="profile-header">
+        <div class="avatar">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="12" r="7" fill="#254D8C"/><path d="M4 28c0-7 5-11 12-11s12 4 12 11" fill="#254D8C"/></svg>
+        </div>
+        <p class="profile-name">Geral</p>
+        <p class="profile-sub">Mi camino espiritual</p>
+      </div>
+      <div class="streak-bar">
+        <div class="streak-top">
+          <span style="font-size:20px">🔥</span>
+          <span class="streak-num">7</span>
+          <span class="streak-label">días seguidos</span>
+        </div>
+        <div class="streak-days">
+          <div class="day-dot"><div class="day-circle done"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M1.5 4l2 2 3-3" stroke="#0D1B2E" stroke-width="1.2" fill="none"/></svg></div><span>L</span></div>
+          <div class="day-dot"><div class="day-circle done"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M1.5 4l2 2 3-3" stroke="#0D1B2E" stroke-width="1.2" fill="none"/></svg></div><span>M</span></div>
+          <div class="day-dot"><div class="day-circle done"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M1.5 4l2 2 3-3" stroke="#0D1B2E" stroke-width="1.2" fill="none"/></svg></div><span>M</span></div>
+          <div class="day-dot"><div class="day-circle done"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M1.5 4l2 2 3-3" stroke="#0D1B2E" stroke-width="1.2" fill="none"/></svg></div><span>J</span></div>
+          <div class="day-dot"><div class="day-circle done"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M1.5 4l2 2 3-3" stroke="#0D1B2E" stroke-width="1.2" fill="none"/></svg></div><span>V</span></div>
+          <div class="day-dot"><div class="day-circle done"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M1.5 4l2 2 3-3" stroke="#0D1B2E" stroke-width="1.2" fill="none"/></svg></div><span>S</span></div>
+          <div class="day-dot"><div class="day-circle todo"></div><span>D</span></div>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#C9A84C" stroke-width="1.2"><circle cx="9" cy="9" r="7"/><path d="M9 5v4l2 2"/></svg>
+          <p class="stat-val">12h 45</p>
+          <p class="stat-lbl">Tiempo total</p>
+        </div>
+        <div class="stat-card">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#C9A84C" stroke-width="1.2"><polygon points="9,2 11,7 17,7 12,11 14,17 9,13 4,17 6,11 1,7 7,7"/></svg>
+          <p class="stat-val">28</p>
+          <p class="stat-lbl">Oraciones completadas</p>
+        </div>
+      </div>
+      <div class="pref-item">
+        <div class="pref-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#C9A84C" stroke-width="1.2"><path d="M7 2v4l2-2M7 6v4M2 12h10"/><circle cx="7" cy="4" r="1" fill="#C9A84C"/></svg></div>
+        <div class="pref-info"><p class="pref-title">Recordatorios</p><p class="pref-sub">Todos los días, 8:00 PM</p></div>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#3A6AAD" stroke-width="1.2"><path d="M3 1l4 4-4 4"/></svg>
+      </div>
+      <div class="pref-item">
+        <div class="pref-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#C9A84C" stroke-width="1.2"><circle cx="7" cy="7" r="5"/><path d="M7 5v2l1 1"/></svg></div>
+        <div class="pref-info"><p class="pref-title">Preferencias</p><p class="pref-sub">Audio, notificaciones, etc.</p></div>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#3A6AAD" stroke-width="1.2"><path d="M3 1l4 4-4 4"/></svg>
+      </div>
+      <div class="pref-item">
+        <div class="pref-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#C9A84C" stroke-width="1.2"><path d="M7 2v7M4 6l3 3 3-3M2 12h10"/></svg></div>
+        <div class="pref-info"><p class="pref-title">Descargas</p><p class="pref-sub">3 contenidos descargados</p></div>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#3A6AAD" stroke-width="1.2"><path d="M3 1l4 4-4 4"/></svg>
+      </div>
+      <nav class="nav-bar">
+        <div class="nav-item"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="#3A6AAD"><path d="M8 1L1 7v8h5v-5h4v5h5V7z"/></svg></div><span>Inicio</span></div>
+        <div class="nav-item"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#3A6AAD" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="m11 11 3 3"/></svg></div><span>Explorar</span></div>
+        <div class="nav-item"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#3A6AAD" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M5 6h6M5 9h4"/></svg></div><span>Biblioteca</span></div>
+        <div class="nav-item active"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#C9A84C" stroke-width="1.5"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/></svg></div><span>Perfil</span></div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- SCREEN 6: Detalle -->
+  <div class="phone-wrap">
+    <span class="screen-label">Detalle</span>
+    <div class="phone dark">
+      <div class="status-bar"><span>9:41</span><span>●●●</span></div>
+      <div class="detail-hero">
+        <div class="detail-back"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="1.2"><path d="M7 1L3 5l4 4"/></svg></div>
+        <div class="detail-fav"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="1.2"><path d="M6 10s-5-3-5-6a5 5 0 0 1 10 0c0 3-5 6-5 6z"/></svg></div>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><line x1="20" y1="6" x2="20" y2="34" stroke="#C9A84C" stroke-width="1.5"/><line x1="6" y1="20" x2="34" y2="20" stroke="#C9A84C" stroke-width="1.5"/><circle cx="20" cy="20" r="13" stroke="#C9A84C" stroke-width="1" stroke-opacity="0.4"/></svg>
+      </div>
+      <div class="detail-body">
+        <p class="gold-label">Oración</p>
+        <p class="detail-title">Oración de<br>la mañana</p>
+        <div class="detail-meta">
+          <span class="detail-dur">6 min</span>
+          <span class="detail-stars">★</span>
+          <span class="detail-rating">4.9</span>
+        </div>
+        <p class="detail-desc">Comienza tu día entregándolo a Dios. Una oración para agradecer, pedir sabiduría y paz.</p>
+        <button class="btn-play-full">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="#0D1B2E"><polygon points="1,0 10,5 1,10"/></svg>
+          Reproducir
+        </button>
+        <div class="detail-actions">
+          <div class="detail-action">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.2"><path d="M8 2v9M5 8l3 3 3-3M2 14h12"/></svg>
+            <span>Descargar</span>
+          </div>
+          <div class="detail-action">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.2"><circle cx="12" cy="3" r="2"/><circle cx="4" cy="8" r="2"/><circle cx="12" cy="13" r="2"/><path d="M6 7l4-2M6 9l4 2"/></svg>
+            <span>Compartir</span>
+          </div>
+          <div class="detail-action">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.2"><circle cx="4" cy="8" r="1.5" fill="#7AA0CC"/><circle cx="8" cy="8" r="1.5" fill="#7AA0CC"/><circle cx="12" cy="8" r="1.5" fill="#7AA0CC"/></svg>
+            <span>Más</span>
+          </div>
+        </div>
+        <p style="font-size:9px;font-weight:500;color:white;margin-bottom:6px;">También te puede gustar</p>
+        <div class="sugg-row">
+          <div class="sugg-card"><div><p class="scard-lbl">Agradecimiento</p><p class="scard-dur">7 min</p></div></div>
+          <div class="sugg-card"><div><p class="scard-lbl">Paz interior</p><p class="scard-dur">10 min</p></div></div>
+          <div class="sugg-card"><div><p class="scard-lbl">Confía en Dios</p><p class="scard-dur">9 min</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end dark screens -->
+
+
+<!-- ── LIGHT THEME ── -->
+<div class="theme-divider"><span class="label">Versión clara</span></div>
+<div class="screens-grid" id="light-screens">
+
+  <!-- LIGHT SCREEN 1: Inicio -->
+  <div class="phone-wrap">
+    <span class="screen-label">Inicio</span>
+    <div class="phone light">
+      <div class="status-bar"><span>9:41</span><span style="color:#4A6080">●●● ▲ ⬛</span></div>
+      <div style="padding:6px 0 8px;">
+        <p class="section-title">Buenas noches,</p>
+        <p class="page-title">Geral</p>
+      </div>
+      <div class="hero-card">
+        <p style="font-size:8px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#C9A84C;">Continuar oración</p>
+        <p class="card-title-inv">Oración de la noche</p>
+        <div class="progress-bg-inv"><div class="progress-fill" style="width:32%"></div></div>
+        <button style="display:inline-flex;align-items:center;gap:6px;background:#C9A84C;color:#0D1B2E;border:none;border-radius:10px;padding:7px 14px;font-family:var(--font-body);font-size:11px;font-weight:500;cursor:pointer;">
+          <span style="width:20px;height:20px;background:#0D1B2E;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;">
+            <svg width="8" height="8" viewBox="0 0 8 8" fill="white"><polygon points="1,0 8,4 1,8"/></svg>
+          </span>
+          Continuar
+        </button>
+      </div>
+      <div class="row-header"><span class="title">Recomendado para ti</span><span class="link">Ver todo</span></div>
+      <div class="mini-row">
+        <div class="mini-card">
+          <div class="mini-thumb"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1A3A6B" stroke-width="1.2"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg></div>
+          <p class="mini-type">Meditación</p><p class="mini-title">Libera tu ansiedad</p><p class="mini-dur">10 min</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-thumb"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1A3A6B" stroke-width="1.2"><path d="M8 2v8M5 5l3-3 3 3"/><path d="M3 14h10"/></svg></div>
+          <p class="mini-type">Oración</p><p class="mini-title">Oración de la mañana</p><p class="mini-dur">8 min</p>
+        </div>
+        <div class="mini-card">
+          <div class="mini-thumb"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1A3A6B" stroke-width="1.2"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="M5 7h6M5 9h4"/></svg></div>
+          <p class="mini-type">Biblia</p><p class="mini-title">Salmo 23</p><p class="mini-dur">6 min</p>
+        </div>
+      </div>
+      <div class="row-header" style="margin-bottom:6px;"><span class="title">Rutina diaria</span></div>
+      <div class="routine-card">
+        <div class="left"><span class="flame">🔥</span><div><p class="rt-title">Plan de 5 minutos</p><p class="rt-sub">Reflexión diaria</p></div></div>
+        <span class="rt-link">5/5 días ›</span>
+      </div>
+      <nav class="nav-bar">
+        <div class="nav-item active">
+          <div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="#1A3A6B"><path d="M8 1L1 7v8h5v-5h4v5h5V7z"/></svg></div>
+          <span>Inicio</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="m11 11 3 3"/></svg></div>
+          <span>Explorar</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M5 6h6M5 9h4"/></svg></div>
+          <span>Biblioteca</span>
+        </div>
+        <div class="nav-item">
+          <div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.5"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/></svg></div>
+          <span>Perfil</span>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- LIGHT SCREEN 2: Explorar -->
+  <div class="phone-wrap">
+    <span class="screen-label">Explorar</span>
+    <div class="phone light">
+      <div class="status-bar"><span>9:41</span><span style="color:#4A6080">●●●</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 14px 0;">
+        <p class="page-title" style="font-size:22px;padding:0;">Explorar</p>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.5"><path d="M2 4h12M4 8h8M6 12h4"/></svg>
+      </div>
+      <div class="search-bar">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#7AA0CC" stroke-width="1.2"><circle cx="5" cy="5" r="4"/><path d="m9 9 2 2"/></svg>
+        <span>Buscar oraciones, meditaciones...</span>
+      </div>
+      <div class="chips">
+        <span class="chip active">Todos</span>
+        <span class="chip">Oraciones</span>
+        <span class="chip">Meditación</span>
+        <span class="chip">Biblia</span>
+      </div>
+      <div class="row-header"><span class="title">Categorías</span><span class="link">Ver todo</span></div>
+      <div class="cat-grid">
+        <div class="cat-card teal"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#0F766E" stroke-width="1.4"><path d="M10 4v8M7 7l3-3 3 3M5 16h10"/></svg><span class="cat-name">Oraciones</span></div>
+        <div class="cat-card indigo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#4F46E5" stroke-width="1.4"><circle cx="10" cy="10" r="7"/><path d="M10 7v3l2 2"/></svg><span class="cat-name">Meditación</span></div>
+        <div class="cat-card amber"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#D97706" stroke-width="1.4"><rect x="3" y="4" width="14" height="12" rx="1"/><path d="M6 8h8M6 11h5"/></svg><span class="cat-name">Biblia</span></div>
+        <div class="cat-card plum"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#9333EA" stroke-width="1.4"><path d="M10 4c3 0 6 2 6 5s-3 5-6 5-6-2-6-5 3-5 6-5z"/><path d="M7 15l3 2 3-2"/></svg><span class="cat-name">Música</span></div>
+      </div>
+      <div class="row-header"><span class="title">Más populares</span></div>
+      <div class="list-item">
+        <div class="list-thumb"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1A3A6B" stroke-width="1.2"><path d="M7 2v6M4 5l3-3 3 3M2 12h10"/></svg></div>
+        <div class="list-info"><p class="list-title">Oración de la noche</p><p class="list-dur">10 min</p></div>
+        <div class="list-play"><svg width="8" height="8" viewBox="0 0 8 8" fill="#1A3A6B"><polygon points="1,0 8,4 1,8"/></svg></div>
+      </div>
+      <div class="list-item">
+        <div class="list-thumb"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1A3A6B" stroke-width="1.2"><circle cx="7" cy="7" r="5"/><path d="M7 5v2l1 1"/></svg></div>
+        <div class="list-info"><p class="list-title">Rosario guiado</p><p class="list-dur">20 min</p></div>
+        <div class="list-play"><svg width="8" height="8" viewBox="0 0 8 8" fill="#1A3A6B"><polygon points="1,0 8,4 1,8"/></svg></div>
+      </div>
+      <div class="list-item">
+        <div class="list-thumb"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1A3A6B" stroke-width="1.2"><path d="M2 7c0-3 2-5 5-5s5 2 5 5-2 5-5 5-5-2-5-5z"/></svg></div>
+        <div class="list-info"><p class="list-title">Meditación para la paz</p><p class="list-dur">15 min</p></div>
+        <div class="list-play"><svg width="8" height="8" viewBox="0 0 8 8" fill="#1A3A6B"><polygon points="1,0 8,4 1,8"/></svg></div>
+      </div>
+      <div class="list-item">
+        <div class="list-thumb"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1A3A6B" stroke-width="1.2"><rect x="2" y="2" width="10" height="10" rx="1"/><path d="M4 6h6M4 8h4"/></svg></div>
+        <div class="list-info"><p class="list-title">Lectura del Evangelio</p><p class="list-dur">8 min</p></div>
+        <div class="list-play"><svg width="8" height="8" viewBox="0 0 8 8" fill="#1A3A6B"><polygon points="1,0 8,4 1,8"/></svg></div>
+      </div>
+      <nav class="nav-bar">
+        <div class="nav-item"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="#7AA0CC"><path d="M8 1L1 7v8h5v-5h4v5h5V7z"/></svg></div><span>Inicio</span></div>
+        <div class="nav-item active"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#1A3A6B" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="m11 11 3 3"/></svg></div><span>Explorar</span></div>
+        <div class="nav-item"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M5 6h6M5 9h4"/></svg></div><span>Biblioteca</span></div>
+        <div class="nav-item"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.5"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/></svg></div><span>Perfil</span></div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- LIGHT SCREEN 3: Player -->
+  <div class="phone-wrap">
+    <span class="screen-label">Reproduciendo</span>
+    <div class="phone light">
+      <div class="status-bar"><span>9:41</span><span style="color:#4A6080">●●●</span></div>
+      <div class="player-hero">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><line x1="24" y1="8" x2="24" y2="40" stroke="#C9A84C" stroke-width="2"/><line x1="8" y1="24" x2="40" y2="24" stroke="#C9A84C" stroke-width="2"/><circle cx="24" cy="24" r="16" stroke="#C9A84C" stroke-width="1" stroke-opacity="0.5"/></svg>
+      </div>
+      <div class="player-meta">
+        <p class="player-type">Oración</p>
+        <p class="player-title">Oración de<br>la noche</p>
+      </div>
+      <div class="player-prog">
+        <div class="progress-bg-lt"><div class="progress-fill" style="width:25%"></div></div>
+        <div class="player-times"><span>2:15</span><span>10:00</span></div>
+      </div>
+      <div class="player-controls">
+        <div class="ctrl-skip">15</div>
+        <div class="ctrl-play">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="white"><rect x="2" y="2" width="5" height="12"/><rect x="9" y="2" width="5" height="12"/></svg>
+        </div>
+        <div class="ctrl-skip">15</div>
+      </div>
+      <div class="player-actions">
+        <div class="player-action">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.2"><path d="M8 14s-6-4-6-8a6 6 0 0 1 12 0c0 4-6 8-6 8z"/></svg>
+          <span>Favorito</span>
+        </div>
+        <div class="player-action">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.2"><path d="M8 2v9M5 8l3 3 3-3M2 14h12"/></svg>
+          <span>Descargar</span>
+        </div>
+        <div class="player-action">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.2"><circle cx="8" cy="8" r="6"/><path d="M8 6v2l1 1"/></svg>
+          <span>Temporizador</span>
+        </div>
+      </div>
+      <div style="margin:0 12px;font-size:9px;color:#4A6080;margin-bottom:4px;">También te puede gustar</div>
+      <div style="display:flex;gap:6px;padding:0 12px 12px;">
+        <div class="mini-card"><p class="mini-type">Oración</p><p class="mini-title">Agradecimiento</p><p class="mini-dur">7 min</p></div>
+        <div class="mini-card"><p class="mini-type">Meditación</p><p class="mini-title">Paz interior</p><p class="mini-dur">10 min</p></div>
+        <div class="mini-card"><p class="mini-type">Biblia</p><p class="mini-title">Confía en Dios</p><p class="mini-dur">9 min</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHT SCREEN 4: Biblioteca -->
+  <div class="phone-wrap">
+    <span class="screen-label">Biblioteca</span>
+    <div class="phone light">
+      <div class="status-bar"><span>9:41</span><span style="color:#4A6080">●●●</span></div>
+      <p class="page-title" style="padding:6px 14px 8px;">Biblioteca</p>
+      <div class="lib-tabs">
+        <span class="lib-tab active">Guardado</span>
+        <span class="lib-tab">Historial</span>
+      </div>
+      <div class="lib-item">
+        <div class="lib-thumb"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1A3A6B" stroke-width="1.2"><path d="M7 2v6M4 5l3-3 3 3M2 12h10"/></svg></div>
+        <div style="flex:1;"><p class="list-title">Oración de la mañana</p><p class="list-dur">8 min</p></div>
+        <div class="lib-play"><svg width="8" height="8" viewBox="0 0 8 8" fill="#1A3A6B"><polygon points="1,0 8,4 1,8"/></svg></div>
+      </div>
+      <div class="lib-item">
+        <div class="lib-thumb"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1A3A6B" stroke-width="1.2"><rect x="2" y="2" width="10" height="10" rx="1"/><path d="M4 6h6M4 8h4"/></svg></div>
+        <div style="flex:1;"><p class="list-title">Salmo 23</p><p class="list-dur">6 min</p></div>
+        <div class="lib-play"><svg width="8" height="8" viewBox="0 0 8 8" fill="#1A3A6B"><polygon points="1,0 8,4 1,8"/></svg></div>
+      </div>
+      <div class="lib-item">
+        <div class="lib-thumb"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1A3A6B" stroke-width="1.2"><circle cx="7" cy="7" r="5"/><path d="M7 5v2l1 1"/></svg></div>
+        <div style="flex:1;"><p class="list-title">Rosario guiado</p><p class="list-dur">20 min</p></div>
+        <div class="lib-play"><svg width="8" height="8" viewBox="0 0 8 8" fill="#1A3A6B"><polygon points="1,0 8,4 1,8"/></svg></div>
+      </div>
+      <div class="lib-item">
+        <div class="lib-thumb"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1A3A6B" stroke-width="1.2"><path d="M2 7c0-3 2-5 5-5s5 2 5 5-2 5-5 5-5-2-5-5z"/></svg></div>
+        <div style="flex:1;"><p class="list-title">Meditación para la paz</p><p class="list-dur">15 min</p></div>
+        <div class="lib-play"><svg width="8" height="8" viewBox="0 0 8 8" fill="#1A3A6B"><polygon points="1,0 8,4 1,8"/></svg></div>
+      </div>
+      <div class="lib-item">
+        <div class="lib-thumb"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1A3A6B" stroke-width="1.2"><path d="M7 2v8M4 5l3-3 3 3M2 12h10"/></svg></div>
+        <div style="flex:1;"><p class="list-title">La gratitud</p><p class="list-dur">10 min</p></div>
+        <div class="lib-play"><svg width="8" height="8" viewBox="0 0 8 8" fill="#1A3A6B"><polygon points="1,0 8,4 1,8"/></svg></div>
+      </div>
+      <nav class="nav-bar">
+        <div class="nav-item"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="#7AA0CC"><path d="M8 1L1 7v8h5v-5h4v5h5V7z"/></svg></div><span>Inicio</span></div>
+        <div class="nav-item"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="m11 11 3 3"/></svg></div><span>Explorar</span></div>
+        <div class="nav-item active"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#1A3A6B" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M5 6h6M5 9h4"/></svg></div><span>Biblioteca</span></div>
+        <div class="nav-item"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.5"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/></svg></div><span>Perfil</span></div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- LIGHT SCREEN 5: Perfil -->
+  <div class="phone-wrap">
+    <span class="screen-label">Perfil</span>
+    <div class="phone light">
+      <div class="status-bar"><span>9:41</span><span style="color:#4A6080">●●●</span></div>
+      <div style="display:flex;justify-content:flex-end;padding:4px 14px 0;">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.2 3.2l1.4 1.4M11.4 11.4l1.4 1.4M3.2 12.8l1.4-1.4M11.4 4.6l1.4-1.4"/></svg>
+      </div>
+      <div class="profile-header">
+        <div class="avatar">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="12" r="7" fill="#B8D0E8"/><path d="M4 28c0-7 5-11 12-11s12 4 12 11" fill="#B8D0E8"/></svg>
+        </div>
+        <p class="profile-name">Geral</p>
+        <p class="profile-sub">Mi camino espiritual</p>
+      </div>
+      <div class="streak-bar">
+        <div class="streak-top"><span style="font-size:20px">🔥</span><span class="streak-num">7</span><span class="streak-label">días seguidos</span></div>
+        <div class="streak-days">
+          <div class="day-dot"><div class="day-circle done"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M1.5 4l2 2 3-3" stroke="white" stroke-width="1.2" fill="none"/></svg></div><span>L</span></div>
+          <div class="day-dot"><div class="day-circle done"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M1.5 4l2 2 3-3" stroke="white" stroke-width="1.2" fill="none"/></svg></div><span>M</span></div>
+          <div class="day-dot"><div class="day-circle done"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M1.5 4l2 2 3-3" stroke="white" stroke-width="1.2" fill="none"/></svg></div><span>M</span></div>
+          <div class="day-dot"><div class="day-circle done"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M1.5 4l2 2 3-3" stroke="white" stroke-width="1.2" fill="none"/></svg></div><span>J</span></div>
+          <div class="day-dot"><div class="day-circle done"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M1.5 4l2 2 3-3" stroke="white" stroke-width="1.2" fill="none"/></svg></div><span>V</span></div>
+          <div class="day-dot"><div class="day-circle done"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M1.5 4l2 2 3-3" stroke="white" stroke-width="1.2" fill="none"/></svg></div><span>S</span></div>
+          <div class="day-dot"><div class="day-circle todo"></div><span>D</span></div>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1A3A6B" stroke-width="1.2"><circle cx="9" cy="9" r="7"/><path d="M9 5v4l2 2"/></svg>
+          <p class="stat-val">12h 45</p><p class="stat-lbl">Tiempo total</p>
+        </div>
+        <div class="stat-card">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#C9A84C" stroke-width="1.2"><polygon points="9,2 11,7 17,7 12,11 14,17 9,13 4,17 6,11 1,7 7,7"/></svg>
+          <p class="stat-val">28</p><p class="stat-lbl">Oraciones completadas</p>
+        </div>
+      </div>
+      <div class="pref-item">
+        <div class="pref-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1A3A6B" stroke-width="1.2"><path d="M7 2v4l2-2M7 6v4M2 12h10"/></svg></div>
+        <div class="pref-info"><p class="pref-title">Recordatorios</p><p class="pref-sub">Todos los días, 8:00 PM</p></div>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#7AA0CC" stroke-width="1.2"><path d="M3 1l4 4-4 4"/></svg>
+      </div>
+      <div class="pref-item">
+        <div class="pref-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1A3A6B" stroke-width="1.2"><circle cx="7" cy="7" r="5"/><path d="M7 5v2l1 1"/></svg></div>
+        <div class="pref-info"><p class="pref-title">Preferencias</p><p class="pref-sub">Audio, notificaciones, etc.</p></div>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#7AA0CC" stroke-width="1.2"><path d="M3 1l4 4-4 4"/></svg>
+      </div>
+      <div class="pref-item">
+        <div class="pref-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1A3A6B" stroke-width="1.2"><path d="M7 2v7M4 6l3 3 3-3M2 12h10"/></svg></div>
+        <div class="pref-info"><p class="pref-title">Descargas</p><p class="pref-sub">3 contenidos descargados</p></div>
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#7AA0CC" stroke-width="1.2"><path d="M3 1l4 4-4 4"/></svg>
+      </div>
+      <nav class="nav-bar">
+        <div class="nav-item"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="#7AA0CC"><path d="M8 1L1 7v8h5v-5h4v5h5V7z"/></svg></div><span>Inicio</span></div>
+        <div class="nav-item"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="m11 11 3 3"/></svg></div><span>Explorar</span></div>
+        <div class="nav-item"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M5 6h6M5 9h4"/></svg></div><span>Biblioteca</span></div>
+        <div class="nav-item active"><div class="nav-icon-wrap"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#1A3A6B" stroke-width="1.5"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/></svg></div><span>Perfil</span></div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- LIGHT SCREEN 6: Detalle -->
+  <div class="phone-wrap">
+    <span class="screen-label">Detalle</span>
+    <div class="phone light">
+      <div class="status-bar"><span>9:41</span><span style="color:#4A6080">●●●</span></div>
+      <div class="detail-hero">
+        <div class="detail-back"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="1.2"><path d="M7 1L3 5l4 4"/></svg></div>
+        <div class="detail-fav"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="1.2"><path d="M6 10s-5-3-5-6a5 5 0 0 1 10 0c0 3-5 6-5 6z"/></svg></div>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><line x1="20" y1="6" x2="20" y2="34" stroke="#C9A84C" stroke-width="1.5"/><line x1="6" y1="20" x2="34" y2="20" stroke="#C9A84C" stroke-width="1.5"/><circle cx="20" cy="20" r="13" stroke="#C9A84C" stroke-width="1" stroke-opacity="0.5"/></svg>
+      </div>
+      <div class="detail-body">
+        <p style="font-size:8px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#1A3A6B;">Oración</p>
+        <p class="detail-title">Oración de<br>la mañana</p>
+        <div class="detail-meta">
+          <span class="detail-dur">6 min</span>
+          <span class="detail-stars">★</span>
+          <span class="detail-rating">4.9</span>
+        </div>
+        <p class="detail-desc">Comienza tu día entregándolo a Dios. Una oración para agradecer, pedir sabiduría y paz.</p>
+        <button class="btn-play-full">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="white"><polygon points="1,0 10,5 1,10"/></svg>
+          Reproducir
+        </button>
+        <div class="detail-actions">
+          <div class="detail-action">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.2"><path d="M8 2v9M5 8l3 3 3-3M2 14h12"/></svg>
+            <span>Descargar</span>
+          </div>
+          <div class="detail-action">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.2"><circle cx="12" cy="3" r="2"/><circle cx="4" cy="8" r="2"/><circle cx="12" cy="13" r="2"/><path d="M6 7l4-2M6 9l4 2"/></svg>
+            <span>Compartir</span>
+          </div>
+          <div class="detail-action">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#7AA0CC" stroke-width="1.2"><circle cx="4" cy="8" r="1.5" fill="#7AA0CC"/><circle cx="8" cy="8" r="1.5" fill="#7AA0CC"/><circle cx="12" cy="8" r="1.5" fill="#7AA0CC"/></svg>
+            <span>Más</span>
+          </div>
+        </div>
+        <p style="font-size:9px;font-weight:500;color:#0D1B2E;margin-bottom:6px;">También te puede gustar</p>
+        <div class="sugg-row">
+          <div class="sugg-card"><div><p class="scard-lbl">Agradecimiento</p><p class="scard-dur">7 min</p></div></div>
+          <div class="sugg-card"><div><p class="scard-lbl">Paz interior</p><p class="scard-dur">10 min</p></div></div>
+          <div class="sugg-card"><div><p class="scard-lbl">Confía en Dios</p><p class="scard-dur">9 min</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end light screens -->
+
+</body>
+</html>
